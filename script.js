@@ -146,25 +146,18 @@
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
   }
 
-  // Hero background video: autoplays on every visit; visitors can pause it.
+  // Hero background video: always plays in the background, no controls.
   (function () {
     var v = document.querySelector(".hero-video");
     if (!v) return;
-    var btn = document.querySelector(".hero-toggle");
-    function label(paused) {
-      if (!btn) return;
-      var en = document.documentElement.lang === "en";
-      btn.setAttribute("aria-pressed", paused ? "true" : "false");
-      btn.setAttribute("aria-label", paused ? (en ? "Play background video" : "Arka plan videosunu oynat")
-                                            : (en ? "Pause background video" : "Arka plan videosunu durdur"));
-    }
-    if (btn) btn.addEventListener("click", function () {
-      if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else { v.pause(); }
+    v.muted = true;
+    function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    go();
+    // If the browser blocked autoplay, start on the first touch/scroll/click.
+    ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { if (v.paused) go(); }, { once: true, passive: true });
     });
-    v.addEventListener("play", function () { label(false); });
-    v.addEventListener("pause", function () { label(true); });
-    // Always play (owner's choice); the button lets visitors pause it.
-    var p = v.play(); if (p && p.catch) p.catch(function () { label(true); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) go(); });
   })();
 
   // Contact background video: only plays while the section is on screen.

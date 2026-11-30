@@ -2,7 +2,7 @@
    JTL — Jack The Lad Creative Studios
    Two identities:
    - JTL frame: near-black ground, red accent
-   - Blur. section: Klein blue + pearl white, Abril Fatface
+   - Blur. section: night version, Klein blue light + pearl type, Abril Fatface
    ========================================================== */
 
 :root {
@@ -181,15 +181,6 @@ p { margin: 0; }
 .jack-circle img { width: 100%; height: 100%; mix-blend-mode: screen; transform: scale(0.9); }
 @keyframes float { 50% { transform: translateY(-14px) rotate(-2deg); } }
 
-.hero-toggle {
-  position: absolute; right: var(--gutter); bottom: 24px; z-index: 2;
-  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
-  border: 1px solid rgba(231,230,226,.45); background: rgba(5,6,15,.35); color: var(--pearl);
-  display: grid; place-items: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-.hero-toggle:hover { border-color: var(--pearl); }
-.ht-pause { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
-.hero-toggle[aria-pressed="true"] .ht-pause { width: 0; height: 0; border: 0; border-left: 11px solid currentColor; border-block: 7px solid transparent; margin-left: 3px; }
 .hero-scroll {
   position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 10px;
@@ -248,13 +239,30 @@ p { margin: 0; }
 .member:hover { border-color: rgba(112, 136, 255, .5); box-shadow: 0 20px 60px -30px rgba(0, 47, 167, .9); transform: translateY(-3px); }
 
 /* ---------- Blur. ---------- */
+/* Night version: the album's Klein blue as light in the dark, pearl type on top */
 .blur {
-  background: var(--pearl); color: var(--klein);
+  position: relative; isolation: isolate;
+  color: var(--pearl);
   margin: 40px var(--gutter); border-radius: 32px; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(231,230,226,.15), 0 60px 180px -60px rgba(0, 47, 167, .95);
+  background:
+    radial-gradient(70% 60% at 78% 30%, rgba(0, 47, 167, .95) 0%, rgba(0, 47, 167, .35) 45%, transparent 75%),
+    radial-gradient(60% 70% at 10% 100%, rgba(0, 47, 167, .55) 0%, transparent 70%),
+    linear-gradient(160deg, #0b1a5c 0%, #060b2a 55%, var(--ink) 100%);
+  border: 1px solid rgba(112, 136, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(231,230,226,.08), 0 60px 180px -60px rgba(0, 47, 167, .95);
 }
-.blur ::selection { background: var(--klein); color: var(--pearl); }
-.blur :focus-visible { outline-color: var(--klein); }
+.blur::after { /* film grain, same as the rest of the site */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.blur-bg { /* giant out-of-focus spiral: the "blur" itself */
+  position: absolute; z-index: -1; pointer-events: none;
+  width: 120vmin; height: 130vmin; right: -30vmin; top: -25vmin;
+  color: #1d4dff; opacity: .28; filter: blur(38px);
+  animation: spin 60s linear infinite;
+}
+.blur ::selection { background: var(--pearl); color: var(--klein); }
+.blur :focus-visible { outline-color: var(--pearl); }
 .blur-inner {
   max-width: var(--max); margin: 0 auto; padding: 120px var(--gutter);
   display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px;
@@ -263,49 +271,66 @@ p { margin: 0; }
 .blur-head { grid-area: head; align-self: center; }
 .blur-kicker {
   font-family: var(--font-jtl); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  display: flex; gap: 14px;
+  display: flex; gap: 14px; color: #aebcff;
 }
 .blur-title {
   font-family: var(--font-blur); font-weight: 400; letter-spacing: -0.01em;
   font-size: clamp(96px, 16vw, 220px); line-height: 0.9; margin: 24px 0 36px;
   display: flex; align-items: flex-end;
+  text-shadow: 0 0 60px rgba(29, 77, 255, .55);
 }
-.blur-dot { width: 0.24em; height: 0.26em; margin: 0 0 0.11em 0.04em; color: var(--klein); }
+.blur-dot { width: 0.24em; height: 0.26em; margin: 0 0 0.11em 0.04em; color: var(--pearl); }
 .blur-meta { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 .blur-meta dt {
-  font-family: var(--font-jtl); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: .8;
+  font-family: var(--font-jtl); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #aebcff;
 }
 .blur-meta dd { margin: 4px 0 0; font-family: var(--font-blur); font-size: 24px; }
 .blur-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.blur .btn-blue { background: var(--pearl); color: var(--klein); border-color: var(--pearl); }
+.blur .btn-blue:hover { background: #fff; box-shadow: 0 18px 50px -18px rgba(112, 136, 255, .9); }
+.blur .btn-blue-ghost { border-color: rgba(231,230,226,.55); color: var(--pearl); }
+.blur .btn-blue-ghost:hover { background: rgba(231,230,226,.1); border-color: var(--pearl); color: var(--pearl); }
 
+/* Cover: the album art (pearl + Klein spiral) as a lit object floating in the dark */
 .blur-cover {
-  grid-area: cover; aspect-ratio: 1; background: #f4f3ef;
-  display: grid; place-items: center;
-  box-shadow: 0 40px 80px -40px rgba(0, 47, 167, .35);
+  grid-area: cover; aspect-ratio: 1; position: relative;
+  display: grid; place-items: center; border-radius: 6px;
+  background: radial-gradient(80% 80% at 50% 40%, #f6f5f1 0%, #e7e6e2 100%);
+  box-shadow:
+    0 0 0 1px rgba(231,230,226,.25),
+    0 50px 120px -30px rgba(0, 0, 0, .85),
+    0 0 140px -20px rgba(29, 77, 255, .75);
+  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
 }
+.blur-cover:hover { transform: perspective(1200px) rotateY(0) rotateX(0); }
 .cover-spiral { width: 52%; height: 57%; color: var(--klein); animation: spin 14s linear infinite; }
 .blur-dot { animation: spin 6s linear infinite; transform-origin: 50% 54%; }
 @keyframes spin { to { transform: rotate(-360deg); } }
 
 .tracks {
-  grid-area: tracks; list-style: none; margin: 0; padding: 0;
-  border-top: 2px solid var(--klein);
+  grid-area: tracks; list-style: none; margin: 0; padding: 8px 32px;
   columns: 2; column-gap: 64px;
+  background: rgba(5, 6, 15, .35); border: 1px solid rgba(112, 136, 255, .22); border-radius: 20px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 .tracks li {
   break-inside: avoid;
   display: grid; grid-template-columns: 40px 1fr auto 52px; align-items: center; gap: 12px;
-  padding: 16px 0; border-bottom: 1px solid rgba(0, 47, 167, .25);
+  padding: 16px 0; border-bottom: 1px solid rgba(112, 136, 255, .18);
+  transition: color .2s;
 }
-.tracks .n { font-family: var(--font-jtl); font-size: 13px; font-weight: 700; opacity: .8; }
-.tracks .t { font-family: var(--font-blur); font-size: 22px; }
+.tracks li:hover { color: #fff; }
+.tracks li:hover .t { text-shadow: 0 0 24px rgba(112, 136, 255, .9); }
+.tracks .n { font-family: var(--font-jtl); font-size: 13px; font-weight: 700; color: #aebcff; }
+.tracks .t { font-family: var(--font-blur); font-size: 22px; transition: text-shadow .2s; }
 .tracks .e {
   font-family: var(--font-jtl); font-size: 10px; font-weight: 700;
   width: 16px; height: 16px; display: grid; place-items: center;
-  background: var(--klein); color: var(--pearl); border-radius: 2px;
+  background: rgba(231,230,226,.16); color: var(--pearl); border-radius: 3px;
 }
-.tracks .d { font-family: var(--font-jtl); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
-.blur-copy { grid-area: copy; font-size: 13px; opacity: .8; }
+.tracks .d { font-family: var(--font-jtl); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; color: #c9cee6; }
+.blur-copy { grid-area: copy; font-size: 13px; color: #aab0cc; }
 
 /* ---------- Party ---------- */
 .party-text { max-width: 54ch; font-size: clamp(18px, 1.8vw, 22px); color: #d8d5cd; }
@@ -385,8 +410,8 @@ button.g-item:hover img { transform: scale(1.03); }
 .contact-title { font-size: clamp(48px, 9vw, 136px); text-transform: uppercase; margin: 0 0 24px; text-shadow: 0 2px 50px rgba(0, 47, 167, .7); }
 .contact-text { font-size: clamp(18px, 1.8vw, 22px); color: #d9d7d0; }
 .contact-links {
-  margin: 48px auto 0; max-width: 760px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin: 48px auto 0; max-width: 900px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
 }
 .ig {
   display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
@@ -401,7 +426,7 @@ button.g-item:hover img { transform: scale(1.03); }
 .ig-mail .ig-label { color: rgba(255, 255, 255, .85); }
 .ig-mail:hover { border-color: #fff; box-shadow: 0 24px 60px -24px rgba(229, 35, 27, .8); }
 .ig-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.ig-handle { font-size: clamp(20px, 2.4vw, 28px); font-weight: 900; overflow-wrap: anywhere; }
+.ig-handle { font-size: clamp(20px, 2.2vw, 26px); font-weight: 900; overflow-wrap: anywhere; }
 .ig-mail { grid-column: 1 / -1; }
 .ig-mail .ig-handle { font-size: clamp(15px, 4.4vw, 28px); white-space: nowrap; overflow-wrap: normal; }
 
@@ -464,6 +489,7 @@ body::after {
   .g-item { margin-bottom: 10px; }
   .party-feature { margin-bottom: 10px; }
   .contact-links { grid-template-columns: 1fr; }
+  .blur-bg { width: 150vw; height: 160vw; right: -60vw; top: -20vw; filter: blur(28px); }
 }
 
 @media (max-width: 520px) {
@@ -474,12 +500,14 @@ body::after {
   .blur-meta dd { font-size: 20px; }
   .tracks li { grid-template-columns: 32px 1fr auto 44px; }
   .tracks .t { font-size: 19px; }
+  .tracks { padding: 4px 18px; border-radius: 16px; }
+  .blur-cover { transform: none; }
   .services li { gap: 16px; }
   .hero-cta .btn { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  /* Motion is kept on purpose (owner's choice); the hero video has a pause button. */
+  /* Motion is kept on purpose (owner's choice). */
 }
 }
