@@ -47,7 +47,8 @@
     "s4": "Booking & event production",
     "s5": "PR & communications: press kits, promotion",
     "contact.title": "Let’s work together.",
-    "contact.text": "For booking, collaborations and services, message us on Instagram.",
+    "contact.text": "For booking, collaborations and services, email us or message us on Instagram.",
+    "contact.email": "Email",
     "footer.top": "Back to top ↑"
   };
   var META = {

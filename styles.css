@@ -15,6 +15,7 @@
   --line: #2a2a2a;
   --red: #e5231b;
   --red-ink: #ffffff;
+  --red-text: #ea3a33; /* small red text on dark bg: WCAG AA 4.8:1 */
 
   /* Blur. (confirmed) */
   --klein: #002fa7;
@@ -121,7 +122,7 @@ p { margin: 0; }
   padding: 64px var(--gutter);
 }
 .eyebrow, .kicker {
-  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-text);
 }
 .hero-title {
   margin: 20px 0 28px;
@@ -181,7 +182,7 @@ p { margin: 0; }
 .member .photo span { font-size: 72px; font-weight: 900; color: var(--ink-3); }
 .member h3 { font-size: 28px; }
 .member .role {
-  margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red);
+  margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-text);
 }
 .member .bio { margin-top: 10px; font-size: 15px; color: var(--muted); }
 
@@ -207,7 +208,7 @@ p { margin: 0; }
 .blur-dot { width: 0.24em; height: 0.26em; margin: 0 0 0.11em 0.04em; color: var(--klein); }
 .blur-meta { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 .blur-meta dt {
-  font-family: var(--font-jtl); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: .65;
+  font-family: var(--font-jtl); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: .8;
 }
 .blur-meta dd { margin: 4px 0 0; font-family: var(--font-blur); font-size: 24px; }
 .blur-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -231,7 +232,7 @@ p { margin: 0; }
   display: grid; grid-template-columns: 40px 1fr auto 52px; align-items: center; gap: 12px;
   padding: 16px 0; border-bottom: 1px solid rgba(0, 47, 167, .25);
 }
-.tracks .n { font-family: var(--font-jtl); font-size: 13px; font-weight: 700; opacity: .6; }
+.tracks .n { font-family: var(--font-jtl); font-size: 13px; font-weight: 700; opacity: .8; }
 .tracks .t { font-family: var(--font-blur); font-size: 22px; }
 .tracks .e {
   font-family: var(--font-jtl); font-size: 10px; font-weight: 700;
@@ -239,7 +240,7 @@ p { margin: 0; }
   background: var(--klein); color: var(--pearl); border-radius: 2px;
 }
 .tracks .d { font-family: var(--font-jtl); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
-.blur-copy { grid-area: copy; font-size: 13px; opacity: .65; }
+.blur-copy { grid-area: copy; font-size: 13px; opacity: .8; }
 
 /* ---------- Party ---------- */
 .party-text { max-width: 54ch; font-size: clamp(18px, 1.8vw, 22px); color: #d8d5cd; }
@@ -294,7 +295,7 @@ button.g-item:hover img { transform: scale(1.03); }
   background: var(--red); color: var(--red-ink);
   padding: 120px var(--gutter); text-align: center;
 }
-.contact .kicker { color: var(--ink); }
+.contact .kicker { color: var(--red-ink); }
 .contact-title { font-size: clamp(48px, 9vw, 136px); text-transform: uppercase; margin: 20px 0 24px; }
 .contact-text { font-size: clamp(18px, 1.8vw, 22px); }
 .contact-links {
@@ -309,7 +310,8 @@ button.g-item:hover img { transform: scale(1.03); }
 }
 .ig:hover { transform: translateY(-3px); }
 .ig-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.ig-handle { font-size: clamp(20px, 2.4vw, 28px); font-weight: 900; }
+.ig-handle { font-size: clamp(20px, 2.4vw, 28px); font-weight: 900; overflow-wrap: anywhere; }
+.ig-mail { grid-column: 1 / -1; }
 
 /* ---------- Footer ---------- */
 .footer {
