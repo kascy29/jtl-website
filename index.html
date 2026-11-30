@@ -154,18 +154,28 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">İstanbul · Müzik kolektifi</p>
-      <h1 class="hero-title" lang="en">Jack The Lad<br>Creative Studios</h1>
-      <p class="hero-lede" data-i18n="hero.lede">Müziği, görseli, filmi ve sahneyi kendi ekibiyle üreten dört kişilik bir kolektif.</p>
-      <div class="hero-cta">
-        <a class="btn btn-red" href="#isler" data-i18n="hero.cta1">Blur.'ü keşfet</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/jacktheladcs/" target="_blank" rel="noopener" data-i18n="hero.cta2">Booking ve iş birliği</a>
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero/hero-poster.jpg">
+        <source src="assets/hero/hero-loop.mp4" type="video/mp4">
+      </video>
+      <svg class="hero-spiral"><use href="#spiral"/></svg>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">İstanbul · Müzik kolektifi</p>
+        <h1 class="hero-title" lang="en">Jack The Lad<br>Creative Studios</h1>
+        <p class="hero-lede" data-i18n="hero.lede">Müziği, görseli, filmi ve sahneyi kendi ekibiyle üreten dört kişilik bir kolektif.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#isler" data-i18n="hero.cta1">Blur.'ü keşfet</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/jacktheladcs/" target="_blank" rel="noopener" data-i18n="hero.cta2">Booking ve iş birliği</a>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <div class="jack-circle"><img src="assets/jack.jpg" width="1254" height="1254" alt="Jack — JTL karakteri" data-en-alt="Jack — the JTL character"></div>
       </div>
     </div>
-    <div class="hero-mark">
-      <div class="jack-circle"><img src="assets/jack.jpg" width="1254" height="1254" alt="Jack — JTL karakteri" data-en-alt="Jack — the JTL character"></div>
-    </div>
+    <button class="hero-toggle" type="button" aria-pressed="false" aria-label="Arka plan videosunu durdur" data-en-label="Pause background video"><span class="ht-pause" aria-hidden="true"></span></button>
+    <a class="hero-scroll" href="#hakkinda"><span data-i18n="hero.scroll">Kaydır</span><span class="hero-scroll-line" aria-hidden="true"></span></a>
   </section>
 
   <!-- RELEASE STRIP -->
@@ -185,7 +195,6 @@
   <!-- ABOUT / TEAM -->
   <section class="section" id="hakkinda">
     <div class="section-head">
-      <p class="kicker">01</p>
       <h2 data-i18n="about.title">Kolektif</h2>
     </div>
     <p class="about-text" data-i18n="about.text">Jack The Lad Creative Studios (JTL), İstanbul merkezli dört kişilik bir müzik kolektifi. Müziği, görseli, filmi ve sahneyi kendi ekibiyle üretiyor. Kayra'nın rap, trap ve R&amp;B'yi buluşturan 9 parçalık ilk albümü "Blur.", 9 Ekim 2026'da JTL etiketiyle tüm platformlarda yayınlandı.</p>
@@ -222,7 +231,7 @@
   <section class="blur" id="isler" aria-labelledby="blur-title">
     <div class="blur-inner">
       <div class="blur-head">
-        <p class="blur-kicker"><span>02</span> <span data-i18n="work.kicker">İşler · Kayra'nın ilk albümü</span></p>
+        <p class="blur-kicker"><span data-i18n="work.kicker">İşler · Kayra'nın ilk albümü</span></p>
         <h2 class="blur-title" id="blur-title">Blur<svg class="blur-dot" role="img" aria-label="."><use href="#spiral"/></svg></h2>
         <dl class="blur-meta">
           <div><dt data-i18n="meta.artist">Sanatçı</dt><dd>Kayra</dd></div>
@@ -258,7 +267,6 @@
   <!-- WORK: LISTENING PARTY -->
   <section class="section party">
     <div class="section-head">
-      <p class="kicker">03</p>
       <h2 data-i18n="party.title">Dinleme partisi</h2>
     </div>
     <p class="party-text" data-i18n="party.text">Blur. için özel bir dinleme partisi düzenledik. Mekân, DJ ve ışık dahil tüm organizasyon ekibin içinden çıktı.</p>
@@ -288,7 +296,6 @@
   <!-- MUSIC -->
   <section class="section" id="muzik">
     <div class="section-head">
-      <p class="kicker">04</p>
       <h2 data-i18n="music.title">Müzik</h2>
     </div>
     <div class="music">
@@ -307,22 +314,25 @@
   <!-- SERVICES -->
   <section class="section" id="hizmetler">
     <div class="section-head">
-      <p class="kicker">05</p>
       <h2 data-i18n="services.title">Hizmetler</h2>
     </div>
     <p class="services-intro" data-i18n="services.intro">Kendi projelerimizde yaptığımız işi başka sanatçılar ve markalar için de yapıyoruz.</p>
     <ol class="services">
-      <li><span class="sn">01</span><span data-i18n="s1">Müzik prodüksiyonu ve aranje</span></li>
-      <li><span class="sn">02</span><span data-i18n="s2">Görsel ve film: kapak, klip, sosyal medya içeriği</span></li>
-      <li><span class="sn">03</span><span data-i18n="s3">Art direction ve proje yönetimi</span></li>
-      <li><span class="sn">04</span><span data-i18n="s4">Booking ve etkinlik organizasyonu</span></li>
-      <li><span class="sn">05</span><span data-i18n="s5">PR ve iletişim: basın kiti, tanıtım</span></li>
+      <li><svg class="sn" aria-hidden="true"><use href="#spiral"/></svg><span data-i18n="s1">Müzik prodüksiyonu ve aranje</span></li>
+      <li><svg class="sn" aria-hidden="true"><use href="#spiral"/></svg><span data-i18n="s2">Görsel ve film: kapak, klip, sosyal medya içeriği</span></li>
+      <li><svg class="sn" aria-hidden="true"><use href="#spiral"/></svg><span data-i18n="s3">Art direction ve proje yönetimi</span></li>
+      <li><svg class="sn" aria-hidden="true"><use href="#spiral"/></svg><span data-i18n="s4">Booking ve etkinlik organizasyonu</span></li>
+      <li><svg class="sn" aria-hidden="true"><use href="#spiral"/></svg><span data-i18n="s5">PR ve iletişim: basın kiti, tanıtım</span></li>
     </ol>
   </section>
 
   <!-- CONTACT -->
   <section class="contact" id="iletisim">
-    <p class="kicker">06</p>
+    <div class="contact-media" aria-hidden="true">
+      <video class="contact-video" muted loop playsinline preload="none" poster="assets/hero/hero-poster.jpg">
+        <source src="assets/hero/hero-loop.mp4" type="video/mp4">
+      </video>
+    </div>
     <h2 class="contact-title" data-i18n="contact.title">Birlikte çalışalım.</h2>
     <p class="contact-text" data-i18n="contact.text">Booking, iş birliği ve hizmetler için e-posta gönderin ya da Instagram'dan yazın.</p>
     <div class="contact-links">

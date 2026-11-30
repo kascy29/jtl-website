@@ -13,6 +13,7 @@
     "hero.lede": "A four-person collective making the music, visuals, film and live side of its projects in-house.",
     "hero.cta1": "Discover Blur.",
     "hero.cta2": "Booking & collaborations",
+    "hero.scroll": "Scroll",
     "strip": "New album — Kayra · Blur. — out on all platforms",
     "about.title": "The collective",
     "about.text": "Jack The Lad Creative Studios (JTL) is a four-person music collective based in Istanbul. It makes the music, visuals, film and live side of its projects in-house. “Blur.”, Kayra’s nine-track debut album blending rap, trap and R&B, was released on 9 October 2026 on all platforms under the JTL imprint.",
@@ -144,4 +145,51 @@
     lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
   }
+
+  // Hero background video: autoplays on every visit; visitors can pause it.
+  (function () {
+    var v = document.querySelector(".hero-video");
+    if (!v) return;
+    var btn = document.querySelector(".hero-toggle");
+    function label(paused) {
+      if (!btn) return;
+      var en = document.documentElement.lang === "en";
+      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      btn.setAttribute("aria-label", paused ? (en ? "Play background video" : "Arka plan videosunu oynat")
+                                            : (en ? "Pause background video" : "Arka plan videosunu durdur"));
+    }
+    if (btn) btn.addEventListener("click", function () {
+      if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else { v.pause(); }
+    });
+    v.addEventListener("play", function () { label(false); });
+    v.addEventListener("pause", function () { label(true); });
+    // Always play (owner's choice); the button lets visitors pause it.
+    var p = v.play(); if (p && p.catch) p.catch(function () { label(true); });
+  })();
+
+  // Contact background video: only plays while the section is on screen.
+  (function () {
+    var cv = document.querySelector(".contact-video");
+    if (!cv || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var q = cv.play(); if (q && q.catch) q.catch(function () {}); } else { cv.pause(); }
+      });
+    }, { threshold: 0.15 }).observe(cv);
+  })();
+
+  // Blur. reveal: blocks come into focus as they scroll in.
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    var sel = ".section-head, .about-text, .team-photo, .member, .blur-head, .blur-cover, .tracks, .party-text, .party-feature, .g-item, .embed, .music-side, .services-intro, .services li, .contact-title, .contact-text, .ig";
+    var els = document.querySelectorAll(sel);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      io.observe(el);
+    });
+  })();
 })();
