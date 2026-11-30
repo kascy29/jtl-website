@@ -229,13 +229,36 @@
     </ul>
   </section>
 
-  <!-- WORK: BLUR. -->
+  <!-- WORK: BLUR. — JTL evreni, Kapı 01 -->
   <section class="blur" id="isler" aria-labelledby="blur-title">
-    <svg class="blur-bg" aria-hidden="true"><use href="#spiral"/></svg>
+    <div class="ride">
+      <div class="ride-stage">
+        <div class="ride-static" aria-hidden="true">
+          <span class="rs-moon"></span>
+          <span class="rs-park"></span>
+          <span class="rs-hill"></span>
+          <span class="rs-portal"><span class="rs-portal-in"></span></span>
+        </div>
+        <canvas class="ride-canvas" aria-hidden="true"></canvas>
+        <div class="ride-vignette" aria-hidden="true"></div>
+        <div class="ride-copy rc-a">
+          <p class="blur-kicker"><span data-i18n="work.kicker">JTL evreni · Kapı 01</span></p>
+          <h2 class="blur-title" id="blur-title">Blur<svg class="blur-dot" role="img" aria-label="."><use href="#spiral"/></svg></h2>
+          <p class="ride-lede" data-i18n="work.lede">Kayra'nın ilk albümü. Her iş bir dünya, her dünyanın bir kapısı var.</p>
+          <p class="ride-hint" aria-hidden="true"><span data-i18n="work.hint">Kaydır, kapıdan geç</span><i></i></p>
+        </div>
+        <div class="ride-copy rc-b" aria-hidden="true">
+          <p><span data-i18n="meta.dateval">9 Ekim 2026</span> · <span data-i18n="meta.lengthval">9 parça · 19:33</span></p>
+        </div>
+        <div class="ride-burst" aria-hidden="true"></div>
+        <div class="ride-flash" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <div class="blur-inner">
       <div class="blur-head">
-        <p class="blur-kicker"><span data-i18n="work.kicker">İşler · Kayra'nın ilk albümü</span></p>
-        <h2 class="blur-title" id="blur-title">Blur<svg class="blur-dot" role="img" aria-label="."><use href="#spiral"/></svg></h2>
+        <p class="blur-kicker"><span data-i18n="work.inside">Kapının öbür tarafı</span></p>
+        <p class="blur-name" aria-hidden="true">Blur<svg class="blur-dot"><use href="#spiral"/></svg></p>
         <dl class="blur-meta">
           <div><dt data-i18n="meta.artist">Sanatçı</dt><dd>Kayra</dd></div>
           <div><dt data-i18n="meta.date">Çıkış</dt><dd data-i18n="meta.dateval">9 Ekim 2026</dd></div>
@@ -246,10 +269,6 @@
           <a class="btn btn-blue" href="https://open.spotify.com/album/2bKHLJBzA3YE2TglfgQKc1" target="_blank" rel="noopener" data-i18n="work.listen">Spotify'da dinle</a>
           <a class="btn btn-blue-ghost" href="https://www.instagram.com/kayrazturk/" target="_blank" rel="noopener">@kayrazturk</a>
         </div>
-      </div>
-
-      <div class="blur-cover" aria-hidden="true">
-        <svg class="cover-spiral"><use href="#spiral"/></svg>
       </div>
 
       <ol class="tracks" aria-label="Blur. — parça listesi" data-en-label="Blur. — track list">
@@ -263,6 +282,11 @@
         <li><span class="n">08</span><span class="t">BU SEFER</span><span class="e" title="Explicit">E</span><span class="d">0:43</span></li>
         <li><span class="n">09</span><span class="t">ZEHIR</span><span class="e" title="Explicit">E</span><span class="d">2:27</span></li>
       </ol>
+
+      <div class="next-gate">
+        <span class="ng-arch" aria-hidden="true"></span>
+        <p><span class="ng-k" data-i18n="work.next">Kapı 02</span> <span class="ng-v" data-i18n="work.soon">Yakında açılıyor</span></p>
+      </div>
       <p class="blur-copy">© ℗ 2026 Jack The Lad Creative Studios</p>
     </div>
   </section>
@@ -364,5 +388,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="ride.js" defer></script>
 </body>
 </html>

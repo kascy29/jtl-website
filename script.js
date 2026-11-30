@@ -25,7 +25,12 @@
     "team.yekta.bio": "Project management and art direction. Distribution, platform uploads and Spotify.",
     "team.semih.role": "Booking & management",
     "team.semih.bio": "Co-founder.",
-    "work.kicker": "Work · Kayra’s debut album",
+    "work.kicker": "JTL universe · Gate 01",
+    "work.lede": "Kayra’s debut album. Every release is a world, and every world has a gate.",
+    "work.hint": "Scroll through the gate",
+    "work.inside": "The other side of the gate",
+    "work.next": "Gate 02",
+    "work.soon": "Opening soon",
     "meta.artist": "Artist",
     "meta.date": "Released",
     "meta.dateval": "9 October 2026",
@@ -174,7 +179,7 @@
   // Blur. reveal: blocks come into focus as they scroll in.
   (function () {
     if (!("IntersectionObserver" in window)) return;
-    var sel = ".section-head, .about-text, .team-photo, .member, .blur-head, .blur-cover, .tracks, .party-text, .party-feature, .g-item, .embed, .music-side, .services-intro, .services li, .contact-title, .contact-text, .ig";
+    var sel = ".section-head, .about-text, .team-photo, .member, .blur-head, .tracks, .next-gate, .party-text, .party-feature, .g-item, .embed, .music-side, .services-intro, .services li, .contact-title, .contact-text, .ig";
     var els = document.querySelectorAll(sel);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
